@@ -5,8 +5,12 @@ import { NextResponse } from 'next/server'
 // Each lookup below makes Supabase query its database. The file does not exist
 // on purpose: no key is needed and nothing depends on a real image.
 // The schedule is in vercel.json. The Hobby plan runs each entry once a day.
-const LOOKUP_URL =
-  'https://sopnaeuyucbhwyimmrpn.supabase.co/storage/v1/object/info/public/uploads/keep-awake'
+const SUPABASE_URL =
+  process.env.SUPABASE_URL || 'https://sopnaeuyucbhwyimmrpn.supabase.co'
+const LOOKUP_URL = new URL(
+  '/storage/v1/object/info/public/uploads/keep-awake',
+  SUPABASE_URL,
+)
 
 export const dynamic = 'force-dynamic'
 

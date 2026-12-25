@@ -1,3 +1,8 @@
+// Projeto do Supabase que guarda as imagens (o mesmo SUPABASE_URL da API).
+const supabaseUrl = new URL(
+  process.env.SUPABASE_URL || 'https://sopnaeuyucbhwyimmrpn.supabase.co',
+)
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -7,7 +12,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'sopnaeuyucbhwyimmrpn.supabase.co',
+        hostname: supabaseUrl.hostname,
         pathname: '/storage/v1/object/public/**',
       },
     ],
